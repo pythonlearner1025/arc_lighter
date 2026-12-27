@@ -1,6 +1,6 @@
 # Measured results
 
-Two sessions on the real arcs, 2026-12-24. A MacBook microphone recorded the arcs. The microphone and the room are not calibrated, so only differences inside one session count. The raw recordings are not in the repo.
+Two sessions on the real arcs on 2026-12-24, recorded with a MacBook microphone. The microphone and the room are not calibrated, so only differences inside one session count. The raw recordings are not in the repo.
 
 | Variant | Base width | What it is |
 |---|---|---|
@@ -10,11 +10,11 @@ Two sessions on the real arcs, 2026-12-24. A MacBook microphone recorded the arc
 | d | 28 % | c at the drive power of a |
 | **e** | 28 % | **`loud.py`, half-period sampling. This is in the finished firmware.** |
 
-e = high-pass 180 Hz (4th order), slow gain that sees the next 24 ms, +2 dB drive, clip-and-filter with uneven limits (13.6 to 45 % width).
+Variant e is a 180 Hz high-pass (4th order), a slow gain that sees the next 24 ms, +2 dB of drive, and clip-and-filter with uneven limits (13.6 to 45 % width).
 
 ## e against b (`session2c_loud.py`)
 
-12 recordings, 44.2 s of arc, clips real_band and real_voice.
+12 recordings with 44.2 s of arc, on the clips real_band and real_voice.
 
 | e - b, +- 95 % | dB | Verdict |
 |---|---|---|
@@ -25,13 +25,11 @@ e = high-pass 180 Hz (4th order), slow gain that sees the next 24 ms, +2 dB driv
 | images 10-20 kHz | +0.56 +- 2.30 | inside the noise |
 | Bark score / combined score | +0.22 +- 0.37 / -0.65 +- 1.10 | inside the noise |
 
-- e is louder. It does not make the arcs cleaner. It stands higher above the room noise.
-- Only two clips were played on the arcs.
-- Calculated drive power against b: +2.5 to +3.4 % on four clips, +5.3 % in the worst second.
+e is louder. It does not make the arcs cleaner, but it stands higher above the room noise. Only two clips were played on the arcs. Against b, the calculated drive power is +2.5 to +3.4 % on four clips and +5.3 % in the worst second.
 
 ## a, b, c, d (`session2b_music.py`)
 
-16 recordings, 58.9 s of arc, the same two clips. +- is the 95 % range of a difference.
+16 recordings with 58.9 s of arc, on the same two clips. +- is the 95 % range of a difference.
 
 | | a | b | c | d | +- |
 |---|---|---|---|---|---|
@@ -42,9 +40,7 @@ e = high-pass 180 Hz (4th order), slow gain that sees the next 24 ms, +2 dB driv
 | 15.6 kHz line against music, dB | -16.4 | -16.7 | -6.6 | -17.3 | 6.3 |
 | calculated drive power against a | 0 | 0 | +30 % | -1 % | |
 
-- b lowers the false tones between 10 and 20 kHz by 10 dB.
-- c was better than b in simulation (+0.7 dB level, +1.9 dB clean). On the arcs it was not, and it needs 30 % more drive power.
-- The simulation had no room noise and no arc noise. The arcs also gave about 1.4 dB less sound than expected at base 32 %. The cause is not known.
+b lowers the false tones between 10 and 20 kHz by 10 dB. c was better than b in simulation (+0.7 dB level, +1.9 dB clean), but on the arcs it was not, and it needs 30 % more drive power. The simulation had no room noise and no arc noise. The arcs also gave about 1.4 dB less sound than expected at base 32 %, and the cause is not known.
 
 ## Arc behaviour (earlier tone tests)
 
@@ -54,9 +50,9 @@ e = high-pass 180 Hz (4th order), slow gain that sees the next 24 ms, +2 dB driv
 
 ## In the firmware
 
-`loud.render_stream()` is the reference for `arc_sound.h`: causal, 1280 samples (29 ms) late, same result within 0.004 % width (0.07 % for a song at -40 dB). It differs from `render()`, which ran in the session: the loudest part is that of the last 10 s and not of the clip, the gain is at most 8, and in a pause the gain goes back to 1.
+`loud.render_stream()` is the reference for `arc_sound.h`. It is causal, 1280 samples (29 ms) late, and gives the same result within 0.004 % width (0.07 % for a song at -40 dB). It differs from `render()`, which ran in the session: the loudest part is that of the last 10 s and not of the clip, the gain is at most 8, and in a pause the gain goes back to 1.
 
-Delay from phone to arc: 110 ms. Load of the audio callback: 20.8 to 22.3 % of one core.
+The delay from phone to arc is 110 ms, and the audio callback takes 20.8 to 22.3 % of one core.
 
 ## Files
 
