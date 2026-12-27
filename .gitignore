@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# firmware builds, except the finished one
+firmware/arc_lighter/build/
+firmware/bench_*build*/
+firmware/build/*_flashed.bin
+firmware/build/*.elf
+firmware/build/*.map
+firmware/build/*.merged.bin
+
+# sound bench recordings, results and clips
+sound_data/

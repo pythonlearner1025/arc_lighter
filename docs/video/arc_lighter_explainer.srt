@@ -1,0 +1,886 @@
+1
+00:00:03,650 --> 00:00:07,885
+Two tiny electric arcs. No speaker.
+No cone. No moving parts.
+
+2
+00:00:07,885 --> 00:00:09,967
+And yet, it is playing a song.
+
+3
+00:00:10,417 --> 00:00:13,761
+A phone sends the music
+over Bluetooth to a small chip.
+
+4
+00:00:13,761 --> 00:00:15,829
+The chip switches two transistors.
+
+5
+00:00:15,829 --> 00:00:18,383
+The arcs flicker, and you
+hear the melody.
+
+6
+00:00:18,833 --> 00:00:20,265
+So here is the question.
+
+7
+00:00:20,265 --> 00:00:24,263
+How can a stream of numbers
+become sound, using nothing but sparks?
+
+8
+00:00:24,700 --> 00:00:26,363
+We will build the answer backward.
+
+9
+00:00:26,363 --> 00:00:27,782
+From the sound, to the phone.
+
+10
+00:00:31,217 --> 00:00:32,064
+What is sound?
+
+11
+00:00:32,064 --> 00:00:34,001
+Air pressure, going up and down.
+
+12
+00:00:34,001 --> 00:00:36,603
+A speaker cone makes it by
+pushing the air.
+
+13
+00:00:37,067 --> 00:00:38,285
+An arc has no cone.
+
+14
+00:00:38,285 --> 00:00:40,530
+But it is hot, and hot air expands.
+
+15
+00:00:40,530 --> 00:00:43,160
+Brighten the arc, and the
+air pushes out.
+
+16
+00:00:43,160 --> 00:00:44,955
+Dim it, and the air relaxes.
+
+17
+00:00:44,955 --> 00:00:49,381
+Flicker the arc, and you push
+and pull the air. That is a sound wave.
+
+18
+00:00:49,833 --> 00:00:51,018
+This is the main idea.
+
+19
+00:00:51,018 --> 00:00:54,140
+I have not measured how
+much of the sound comes from heat.
+
+20
+00:00:54,600 --> 00:00:58,475
+Say the arc brightens and dims
+four hundred forty times every second.
+
+21
+00:00:58,475 --> 00:00:59,430
+What do you hear?
+
+22
+00:01:02,533 --> 00:01:04,307
+A note. The A above middle C.
+
+23
+00:01:04,307 --> 00:01:06,875
+Heat that follows a wave,
+makes that wave.
+
+24
+00:01:07,333 --> 00:01:10,802
+So the job is to make the arc's heat
+rise and fall like the music.
+
+25
+00:01:10,802 --> 00:01:12,852
+But how do you
+set the heat of a spark?
+
+26
+00:01:16,066 --> 00:01:19,768
+Each spark starts at
+one lithium cell: about 3.7 V.
+
+27
+00:01:19,768 --> 00:01:22,671
+Air will not break down
+at that voltage.
+
+28
+00:01:22,671 --> 00:01:24,413
+A spark needs thousands.
+
+29
+00:01:27,150 --> 00:01:28,399
+The trick is a coil.
+
+30
+00:01:28,399 --> 00:01:30,710
+A MOSFET is a switch made of silicon.
+
+31
+00:01:30,710 --> 00:01:33,645
+While it is on, current
+flows through the coil.
+
+32
+00:01:33,645 --> 00:01:37,455
+But a coil resists change,
+so the current ramps up, steadily.
+
+33
+00:01:37,916 --> 00:01:40,790
+The longer the switch stays
+on, the more current,
+
+34
+00:01:40,790 --> 00:01:43,663
+and the more energy
+stored: one half L I squared.
+
+35
+00:01:44,116 --> 00:01:47,998
+So if the switch stays on twice
+as long, how much more energy is stored?
+
+36
+00:01:51,100 --> 00:01:51,783
+Four times.
+
+37
+00:01:51,783 --> 00:01:53,462
+Twice the current, squared.
+
+38
+00:01:53,462 --> 00:01:55,078
+That is for an ideal coil.
+
+39
+00:01:55,078 --> 00:01:58,497
+Later, a microphone will
+show what our arc really does.
+
+40
+00:01:59,350 --> 00:02:00,593
+Now open the switch.
+
+41
+00:02:00,593 --> 00:02:02,457
+The current has nowhere to go.
+
+42
+00:02:02,457 --> 00:02:06,249
+The coil pushes back, the
+voltage spikes, and the gap breaks.
+
+43
+00:02:06,249 --> 00:02:09,729
+The stored energy rushes into the
+arc. That is the kick.
+
+44
+00:02:10,183 --> 00:02:13,938
+So the on-time sets the strength of
+each kick. On-time is our knob.
+
+45
+00:02:17,150 --> 00:02:19,277
+One kick is only a click.
+
+46
+00:02:19,277 --> 00:02:22,935
+So we repeat it:
+15,625 times every second.
+
+47
+00:02:22,935 --> 00:02:25,658
+One round lasts 64 microseconds.
+
+48
+00:02:25,658 --> 00:02:27,785
+We call this the carrier.
+
+49
+00:02:28,233 --> 00:02:31,158
+That is far too fast to hear
+as separate kicks.
+
+50
+00:02:31,158 --> 00:02:34,705
+You get only a faint, very high
+whistle. Listen. Quietly.
+
+51
+00:02:36,150 --> 00:02:38,330
+There are two coils, so two arcs.
+
+52
+00:02:38,330 --> 00:02:41,831
+The second fires half
+a round later. They take turns.
+
+53
+00:02:41,831 --> 00:02:46,852
+Each may be on for at most 45 % of
+its round, so they are never on together.
+
+54
+00:02:47,316 --> 00:02:48,412
+The rhythm is fixed.
+
+55
+00:02:48,412 --> 00:02:49,782
+So what can still change?
+
+56
+00:02:52,183 --> 00:02:52,754
+The width.
+
+57
+00:02:52,754 --> 00:02:56,066
+A wider pulse stores more energy,
+and makes a hotter kick.
+
+58
+00:02:56,816 --> 00:02:59,436
+At silence, the width rests at 28 %.
+
+59
+00:02:59,436 --> 00:03:03,438
+The music pushes it up
+or down by as much as 17 points.
+
+60
+00:03:03,438 --> 00:03:07,367
+The code never goes below 10 %,
+to keep the arc alive.
+
+61
+00:03:07,367 --> 00:03:09,986
+That limit was a guess. Remember it.
+
+62
+00:03:13,200 --> 00:03:16,737
+Let the width follow
+a wave. Wider. Narrower. Wider.
+
+63
+00:03:16,737 --> 00:03:19,390
+Zoom out, and
+the pulses blur together.
+
+64
+00:03:19,390 --> 00:03:21,567
+What is left is the wave itself.
+
+65
+00:03:22,016 --> 00:03:24,695
+Zoom out more, and it is a
+melody. Listen.
+
+66
+00:03:24,695 --> 00:03:28,712
+This is a simulation, as if the air
+followed the width exactly.
+
+67
+00:03:33,300 --> 00:03:34,823
+Now the real lighter.
+
+68
+00:03:34,823 --> 00:03:37,435
+Time runs across, pitch runs upward.
+
+69
+00:03:37,435 --> 00:03:39,829
+The bright curves are the melody.
+
+70
+00:03:39,829 --> 00:03:41,715
+And below, one sharp line.
+
+71
+00:03:41,715 --> 00:03:44,109
+That is the carrier, at 15.6 kHz.
+
+72
+00:03:44,550 --> 00:03:46,002
+Here is the real sound.
+
+73
+00:03:46,002 --> 00:03:49,791
+It comes from an earlier
+version. It is quiet and thin. Why?
+
+74
+00:03:49,791 --> 00:03:51,686
+That is the rest of the story.
+
+75
+00:04:00,783 --> 00:04:02,180
+Now the other end.
+
+76
+00:04:02,180 --> 00:04:04,275
+A phone cannot send a wave.
+
+77
+00:04:04,275 --> 00:04:07,223
+It sends numbers: 44,100 every second.
+
+78
+00:04:07,223 --> 00:04:11,103
+Each says how far to
+push the air, at one instant.
+
+79
+00:04:11,550 --> 00:04:16,641
+But we need only 15,625
+widths every second. One per pulse.
+
+80
+00:04:16,641 --> 00:04:19,662
+That is 2.8 numbers for each pulse.
+
+81
+00:04:20,100 --> 00:04:21,990
+What should we
+do with the extra numbers?
+
+82
+00:04:24,683 --> 00:04:29,062
+Throwing some away lets fast ripples fold
+back into notes that were never
+
+83
+00:04:29,062 --> 00:04:29,422
+there.
+
+84
+00:04:29,422 --> 00:04:32,122
+So each pulse takes
+the average of the two or
+
+85
+00:04:32,122 --> 00:04:35,481
+three numbers that arrived during
+it. Cheap, and gentle.
+
+86
+00:04:35,481 --> 00:04:38,421
+Not perfect: it dulls
+the highest notes a little.
+
+87
+00:04:38,866 --> 00:04:43,058
+A small routine, called an interrupt,
+runs on every round and does this.
+
+88
+00:04:43,058 --> 00:04:44,980
+Right on the beat of the carrier.
+
+89
+00:04:44,980 --> 00:04:46,901
+At least, that is what I thought.
+
+90
+00:04:50,097 --> 00:04:53,086
+The first version of
+this lighter was too quiet.
+
+91
+00:04:53,086 --> 00:04:57,568
+At half volume, the Bluetooth library
+left only about 12 % of the level.
+
+92
+00:04:58,030 --> 00:05:00,238
+The width may swing 17 points.
+
+93
+00:05:00,238 --> 00:05:02,004
+12 % of that is about 2.
+
+94
+00:05:02,004 --> 00:05:04,137
+Most of the swing was wasted.
+
+95
+00:05:05,547 --> 00:05:06,947
+Where can we find more swing?
+
+96
+00:05:10,364 --> 00:05:14,280
+Before the averaging, the sound goes
+through a chain. High-pass.
+
+97
+00:05:14,280 --> 00:05:16,360
+Automatic gain. Soft clip. Volume.
+
+98
+00:05:19,547 --> 00:05:21,044
+High-pass, at 250 Hz.
+
+99
+00:05:21,044 --> 00:05:23,040
+A tiny arc cannot play bass.
+
+100
+00:05:23,040 --> 00:05:26,390
+And bass is big and slow, so
+it eats the swing.
+
+101
+00:05:26,390 --> 00:05:29,882
+Cut it, and the swing goes to
+notes you can hear.
+
+102
+00:05:36,297 --> 00:05:39,111
+Automatic gain
+watches the recent peaks.
+
+103
+00:05:39,111 --> 00:05:43,895
+It turns quiet music up, by as much as
+8 times, and loud music down,
+
+104
+00:05:43,895 --> 00:05:46,286
+to aim for 75 % of the full swing.
+
+105
+00:05:46,286 --> 00:05:50,507
+It drops fast, and rises
+slowly, so the sound does not pump.
+
+106
+00:06:00,214 --> 00:06:00,818
+Soft clip.
+
+107
+00:06:00,818 --> 00:06:04,683
+A peak that is too big would
+be cut flat, and that sounds harsh.
+
+108
+00:06:04,683 --> 00:06:08,970
+Instead, above half scale the
+curve bends, and never reaches the limit.
+
+109
+00:06:15,180 --> 00:06:16,878
+Last, volume, applied once.
+
+110
+00:06:16,878 --> 00:06:21,216
+The phone's volume now sets how deeply
+the widths breathe. Same song.
+
+111
+00:06:21,216 --> 00:06:22,033
+Same battery.
+
+112
+00:06:22,033 --> 00:06:24,800
+Now the widths use
+much more of their swing.
+
+113
+00:06:33,613 --> 00:06:35,022
+That was the first version.
+
+114
+00:06:35,022 --> 00:06:36,431
+What did we still not know?
+
+115
+00:06:36,730 --> 00:06:36,962
+One.
+
+116
+00:06:36,962 --> 00:06:40,619
+I treated the sound as following the
+width, in a straight line.
+
+117
+00:06:40,619 --> 00:06:43,637
+An ideal coil says, width
+squared. And the real arc?
+
+118
+00:06:43,930 --> 00:06:44,133
+Two.
+
+119
+00:06:44,133 --> 00:06:46,317
+Does the chip really do
+what the code says?
+
+120
+00:06:46,613 --> 00:06:47,158
+And three.
+
+121
+00:06:47,158 --> 00:06:50,808
+With the same battery, and the
+same carrier, can we get more sound?
+
+122
+00:06:51,213 --> 00:06:53,033
+You cannot settle this by thinking.
+
+123
+00:06:53,033 --> 00:06:55,839
+So we put a microphone
+next to the arcs, and measured.
+
+124
+00:06:59,147 --> 00:07:00,040
+First lesson.
+
+125
+00:07:00,040 --> 00:07:02,034
+The arc has rules of its own.
+
+126
+00:07:02,034 --> 00:07:03,752
+Make the pulses narrower.
+
+127
+00:07:03,752 --> 00:07:06,708
+Below about 21 %, there is
+almost no sound.
+
+128
+00:07:06,708 --> 00:07:09,251
+A little lower, and the arc goes out.
+
+129
+00:07:09,713 --> 00:07:12,736
+Lighting a cold
+gap again takes about 23 %.
+
+130
+00:07:12,736 --> 00:07:15,337
+But a gap that just burned remembers.
+
+131
+00:07:15,337 --> 00:07:17,938
+After half a millisecond in the dark,
+
+132
+00:07:17,938 --> 00:07:21,172
+weak pulses of 20
+% mostly bring the arc back.
+
+133
+00:07:21,172 --> 00:07:23,633
+After 2 milliseconds, almost never.
+
+134
+00:07:25,147 --> 00:07:26,867
+Second lesson. A hidden bug.
+
+135
+00:07:26,867 --> 00:07:29,692
+The chip was throwing away
+every second width.
+
+136
+00:07:29,692 --> 00:07:31,228
+Half of the detail, gone.
+
+137
+00:07:32,513 --> 00:07:35,169
+Here, a tone climbs, and we
+record the arcs.
+
+138
+00:07:35,169 --> 00:07:38,791
+See the ghost coming down
+to meet it? That is a mirror tone.
+
+139
+00:07:38,791 --> 00:07:40,179
+The music never had it.
+
+140
+00:07:40,179 --> 00:07:43,076
+One setting on the
+chip, and that ghost is gone.
+
+141
+00:07:44,563 --> 00:07:47,807
+But a second ghost still comes
+down from the carrier.
+
+142
+00:07:47,807 --> 00:07:49,520
+Here, the two arcs can help.
+
+143
+00:07:49,520 --> 00:07:53,314
+They fire half a round apart, yet
+both played the same number.
+
+144
+00:07:53,314 --> 00:07:55,701
+Now each arc gets its
+own fresh number.
+
+145
+00:07:55,701 --> 00:07:57,903
+The melody has twice as many points.
+
+146
+00:07:58,747 --> 00:08:02,233
+And the false tones at the top
+fall by 10 dB. Listen.
+
+147
+00:08:02,233 --> 00:08:04,931
+Before, then after, at
+the same loudness.
+
+148
+00:08:10,680 --> 00:08:13,083
+You chose the second one, by
+ear. Call it “b”.
+
+149
+00:08:13,930 --> 00:08:15,982
+Then came the big new algorithm.
+
+150
+00:08:15,982 --> 00:08:18,034
+Rest at 32 %, far from the dark.
+
+151
+00:08:18,034 --> 00:08:21,882
+And bend the music, so that
+the power of the arc follows it,
+
+152
+00:08:21,882 --> 00:08:23,036
+and not the width.
+
+153
+00:08:23,036 --> 00:08:25,921
+The computer model
+said: louder, and cleaner.
+
+154
+00:08:26,263 --> 00:08:29,260
+The arcs said no.
+Not louder. Not cleaner.
+
+155
+00:08:29,260 --> 00:08:32,043
+The whine of the carrier
+grew by 10 dB.
+
+156
+00:08:32,043 --> 00:08:35,325
+And the calculated
+power went up by 30 %. Why?
+
+157
+00:08:39,813 --> 00:08:41,548
+My model had no noise in it.
+
+158
+00:08:41,548 --> 00:08:44,150
+But the room has
+noise, and the arcs hiss.
+
+159
+00:08:44,150 --> 00:08:47,062
+The errors I had polished
+were already drowned.
+
+160
+00:08:47,062 --> 00:08:50,779
+Remove every last one, and you gain
+about 1 dB in this room.
+
+161
+00:08:51,230 --> 00:08:54,931
+The wider pulses also gave
+less sound than the model expected.
+
+162
+00:08:54,931 --> 00:08:56,245
+I do not know why yet.
+
+163
+00:08:56,847 --> 00:08:58,573
+But look at the picture again.
+
+164
+00:08:58,573 --> 00:09:00,875
+The noise of the
+room stays where it is.
+
+165
+00:09:00,875 --> 00:09:03,810
+So there is one way
+out. Up. Make the music louder.
+
+166
+00:09:04,913 --> 00:09:08,495
+The last version, “e”,
+looks ahead, by 24 milliseconds.
+
+167
+00:09:08,495 --> 00:09:12,858
+It sees the loud part coming,
+and turns the gain down just in time.
+
+168
+00:09:12,858 --> 00:09:15,788
+So it can keep the
+gain high everywhere else,
+
+169
+00:09:15,788 --> 00:09:17,937
+and each passage fills the range.
+
+170
+00:09:18,780 --> 00:09:22,487
+And where a peak still sticks out,
+it does not chop. It shaves.
+
+171
+00:09:22,487 --> 00:09:26,017
+Same height, but no sharp
+corners, so almost no harsh tones.
+
+172
+00:09:27,013 --> 00:09:28,554
+Listen to “b”, and then “e”.
+
+173
+00:09:28,554 --> 00:09:30,095
+This is their real loudness.
+
+174
+00:09:35,697 --> 00:09:41,861
+3.3 dB louder. That is measured. About 3 %
+more power. That is calculated.
+
+175
+00:09:42,297 --> 00:09:45,172
+Now both at the same loudness.
+Is one of them cleaner?
+
+176
+00:09:50,813 --> 00:09:50,990
+No.
+
+177
+00:09:50,990 --> 00:09:53,819
+The arcs themselves
+are just as clean as before.
+
+178
+00:09:53,819 --> 00:09:56,413
+The music only stands
+higher above the room.
+
+179
+00:09:56,413 --> 00:09:58,299
+You listened, and you chose “e”.
+
+180
+00:10:01,613 --> 00:10:02,687
+Now you rebuild it.
+
+181
+00:10:02,687 --> 00:10:05,287
+From the phone to
+the air, with the new parts.
+
+182
+00:10:05,287 --> 00:10:07,152
+Say each step, before it appears.
+
+183
+00:10:12,297 --> 00:10:16,103
+The phone streams
+44,100 numbers every second.
+
+184
+00:10:17,397 --> 00:10:18,801
+The chip cuts the bass.
+
+185
+00:10:18,801 --> 00:10:22,279
+It looks ahead, and fills
+the range. It shaves the peaks.
+
+186
+00:10:22,279 --> 00:10:23,561
+And last, the volume.
+
+187
+00:10:24,847 --> 00:10:29,931
+Twice in every round, fresh
+numbers become a width. One for arc A.
+
+188
+00:10:29,931 --> 00:10:33,167
+One for arc B. 28
+% at rest. 45 % at most.
+
+189
+00:10:34,463 --> 00:10:36,952
+The width loads
+the coil. The switch opens.
+
+190
+00:10:36,952 --> 00:10:38,515
+And the kick jumps the gap.
+
+191
+00:10:39,813 --> 00:10:42,264
+Below 21 %, the arc is almost silent.
+
+192
+00:10:42,264 --> 00:10:45,112
+Above it, the heat
+breathes with the width.
+
+193
+00:10:46,413 --> 00:10:48,767
+The air pushes
+and pulls. That is sound.
+
+194
+00:10:49,180 --> 00:10:50,930
+And the noise of the room stays.
+
+195
+00:10:50,930 --> 00:10:53,718
+So let the width breathe as
+deep as the arc allows.
+
+196
+00:10:54,130 --> 00:10:55,759
+A song is a width that breathes.
